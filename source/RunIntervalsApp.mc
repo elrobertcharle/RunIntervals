@@ -2,13 +2,13 @@ import Toybox.Application;
 import Toybox.WatchUi;
 
 class RunIntervalsApp extends Application.AppBase {
-    var probe;
+    var workout;
     function initialize() { AppBase.initialize(); }
     function getInitialView() {
-        probe = new PrecisionProbe();
-        return [new ProbeView(probe), new ProbeDelegate(probe)];
+        workout = new WorkoutController();
+        return [new WorkoutView(workout), new WorkoutDelegate(workout)];
     }
     function onStop(state) {
-        if (probe != null) { probe.finish("APP_STOP"); }
+        if (workout != null) { workout.shutdown(); }
     }
 }
